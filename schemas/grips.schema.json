@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grips.schema.json",
+  "title": "Grip log",
+  "description": "The whole payload of data/grips.json. This is the file a content-administration application writes; the site only reads it.",
+  "type": "object",
+  "required": [
+    "log",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema, so editors and the admin app can resolve it."
+    },
+    "log": {
+      "description": "Discriminator matching the log id in the site's section registry.",
+      "const": "grips"
+    },
+    "items": {
+      "type": "array",
+      "description": "Every session, in no particular order. The site sorts at render time.",
+      "items": {
+        "$ref": "grip-session.schema.json"
+      }
+    }
+  }
+}

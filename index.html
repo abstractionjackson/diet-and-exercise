@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diet &amp; Exercise</title>
+<meta name="claude:search" content="Diet &amp; Exercise, a personal activity site tracking what its owner consumes and what they produce. The landing page aggregates recent activity across every log, the home page is a feed of everything recent, a status page carries the headline numbers from every log and what is open right now, an inputs section covers books, film and television, and an outputs section covers burpees, rucks and grip holds. Every log is sortable and every entry has its own detail page. It uses the classless simple.css stylesheet, so it looks like a plain semantic document. Each log's data lives in its own JSON file described by JSON Schema, separate from the site source.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simpledotcss@2.3.7/simple.min.css">
+</head>
+<body>
+
+<header>
+  <h1 data-site-title>Diet &amp; Exercise</h1>
+  <p data-site-tagline></p>
+  <nav data-nav-root>
+    <a href="#home" data-nav="home">Feed</a>
+  </nav>
+</header>
+
+<main id="main" aria-busy="true" aria-live="polite">
+  <p>Loading&#8230;</p>
+</main>
+
+<footer>
+  <p>Content is stored as data and validated against JSON Schema; pages are rendered from components at request time.</p>
+</footer>
+
+<!-- ── Page templates ─────────────────────────────────────────────────── -->
+
+<template id="tpl-home">
+  <h2 tabindex="-1">Feed</h2>
+  <activity-feed data-slot="feed"></activity-feed>
+</template>
+
+<template id="tpl-status">
+  <h2 tabindex="-1" data-slot="title"></h2>
+  <p data-slot="meta"></p>
+
+  <div data-slot="groups"></div>
+
+  <div data-slot="progressPanel">
+    <h3>In progress</h3>
+    <ul data-slot="current"></ul>
+  </div>
+</template>
+
+<template id="tpl-section">
+  <h2 tabindex="-1" data-slot="title"></h2>
+  <p data-slot="meta"></p>
+  <p>Logs: <span data-slot="sublogs"></span></p>
+  <log-table data-slot="table"></log-table>
+</template>
+
+<template id="tpl-log">
+  <p>&#8592; <a data-slot="back"></a></p>
+  <h2 tabindex="-1" data-slot="title"></h2>
+  <p data-slot="meta"></p>
+  <log-table data-slot="table"></log-table>
+  <p data-slot="note" hidden></p>
+</template>
+
+<template id="tpl-entry-detail">
+  <p>&#8592; <a data-slot="back"></a></p>
+  <h2 tabindex="-1" data-slot="title"></h2>
+  <p data-slot="status"></p>
+
+  <h3 data-slot="listHeading"></h3>
+  <ol data-slot="items"></ol>
+  <p data-slot="empty"></p>
+
+  <details>
+    <summary>Stored record</summary>
+    <pre data-slot="json"></pre>
+  </details>
+</template>
+
+<template id="tpl-message">
+  <h2 tabindex="-1" data-slot="title"></h2>
+  <p data-slot="body"></p>
+  <p><a href="#home">&#8592; Home</a></p>
+</template>
+
+<!-- ── Component templates ────────────────────────────────────────────── -->
+
+<template id="tpl-log-table">
+  <p>Sort: <span data-slot="sorts"></span></p>
+  <table>
+    <caption data-slot="caption"></caption>
+    <thead>
+      <tr data-slot="head"></tr>
+    </thead>
+    <tbody data-slot="rows"></tbody>
+  </table>
+</template>
+
+<template id="tpl-activity-row">
+  <li>
+    <time data-slot="date"></time> &#8212; <span data-slot="kind"></span>
+    <a data-slot="link"></a>
+    <small data-slot="meta"></small>
+  </li>
+</template>
+
+<template id="tpl-detail-item">
+  <li>
+    <span data-slot="text"></span>
+    <small data-slot="note"></small>
+  </li>
+</template>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

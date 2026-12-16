@@ -1,0 +1,75 @@
+{
+  "$schema": "../schemas/books.schema.json",
+  "log": "books",
+  "items": [
+    {
+      "id": "dune",
+      "title": "Dune",
+      "readDates": [
+        "2019-06-30",
+        "2022-01-08",
+        "2026-05-17"
+      ]
+    },
+    {
+      "id": "seeing-like-a-state",
+      "title": "Seeing Like a State",
+      "readDates": [
+        "2025-09-03",
+        "2026-07-22"
+      ]
+    },
+    {
+      "id": "the-power-broker",
+      "title": "The Power Broker",
+      "readDates": [
+        "2024-11-02"
+      ]
+    },
+    {
+      "id": "the-making-of-the-atomic-bomb",
+      "title": "The Making of the Atomic Bomb",
+      "readDates": [
+        "2023-08-19"
+      ]
+    },
+    {
+      "id": "piranesi",
+      "title": "Piranesi",
+      "readDates": [
+        "2026-03-30"
+      ]
+    },
+    {
+      "id": "the-death-of-ivan-ilyich",
+      "title": "The Death of Ivan Ilyich",
+      "readDates": [
+        "2026-02-14"
+      ]
+    },
+    {
+      "id": "stoner",
+      "title": "Stoner",
+      "readDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "id": "a-pattern-language",
+      "title": "A Pattern Language",
+      "readDates": [
+        "2026-11-28"
+      ]
+    },
+    {
+      "id": "crime-and-punishment",
+      "title": "Crime and Punishment",
+      "readDates": []
+    },
+    {
+      "id": "the-beginning-of-infinity",
+      "title": "The Beginning of Infinity",
+      "readDates": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/rucks.schema.json",
+  "log": "rucks",
+  "items": [
+    {
+      "id": "2026-12-13",
+      "date": "2026-12-13",
+      "weight": 35,
+      "duration": 4320
+    },
+    {
+      "id": "2026-12-06",
+      "date": "2026-12-06",
+      "weight": 35,
+      "duration": 3600
+    },
+    {
+      "id": "2026-11-29",
+      "date": "2026-11-29",
+      "weight": 30,
+      "duration": 2700
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "television-series.schema.json",
+  "title": "Television series",
+  "description": "One television series the site owner is watching or has watched. A title and the dates it was watched. Seasons and episodes are deliberately not modelled yet.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "watchDates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable, URL-safe identifier. Used as the detail-page route (#inputs-television-<id>). Never reuse or recycle an id; renaming must not change it.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "description": "The title, as it should be displayed.",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "watchDates": {
+      "type": "array",
+      "description": "Calendar dates on which a watch of this series was completed, ISO 8601 (YYYY-MM-DD). One entry per time through, so a rewatch adds an entry. An empty array means the series is being watched now with no completed watch logged.",
+      "items": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "uniqueItems": true,
+      "default": []
+    }
+  }
+}

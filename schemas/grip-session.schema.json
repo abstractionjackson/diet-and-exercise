@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grip-session.schema.json",
+  "title": "Grip session",
+  "description": "One grip workout: the day it happened, the load used and how long the hold lasted in each set.",
+  "type": "object",
+  "required": ["id", "date", "weight", "durationPerSet"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable, URL-safe identifier, used as the detail-page route. Normally the date, with a suffix when there is more than one session in a day.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "date": {
+      "type": "string",
+      "description": "The day of the session, ISO 8601 full date.",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "weight": {
+      "type": "number",
+      "description": "Load in POUNDS. The unit is fixed by this schema and is never stored alongside the number.",
+      "minimum": 0,
+      "maximum": 500
+    },
+    "durationPerSet": {
+      "type": "array",
+      "description": "One entry per set, in the order performed: the number of SECONDS the hold was held. Set count and total time are derived, never stored.",
+      "items": { "type": "integer", "minimum": 1, "maximum": 3600 },
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "examples": [{ "id": "2026-12-15", "date": "2026-12-15", "weight": 53, "durationPerSet": [45, 40, 35, 30] }]
+}

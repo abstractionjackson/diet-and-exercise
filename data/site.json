@@ -1,0 +1,6 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "title": "Diet & Exercise",
+  "tagline": "The consumptive and productive activity of San Francisco Software Engineer",
+  "handle": "abstractionjackson"
+}

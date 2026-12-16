@@ -1,0 +1,40 @@
+{
+  "$schema": "../schemas/films.schema.json",
+  "log": "films",
+  "items": [
+    {
+      "id": "arrival",
+      "title": "Arrival",
+      "watchDates": [
+        "2026-10-03",
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "heat",
+      "title": "Heat",
+      "watchDates": [
+        "2026-11-15"
+      ]
+    },
+    {
+      "id": "past-lives",
+      "title": "Past Lives",
+      "watchDates": [
+        "2026-12-11"
+      ]
+    },
+    {
+      "id": "the-thing",
+      "title": "The Thing",
+      "watchDates": [
+        "2026-09-20"
+      ]
+    },
+    {
+      "id": "satantango",
+      "title": "Sátántangó",
+      "watchDates": []
+    }
+  ]
+}

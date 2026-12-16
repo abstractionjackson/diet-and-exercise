@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/television.schema.json",
+  "log": "television",
+  "items": [
+    {
+      "id": "the-bear",
+      "title": "The Bear",
+      "watchDates": [
+        "2026-12-05",
+        "2026-12-12"
+      ]
+    },
+    {
+      "id": "severance",
+      "title": "Severance",
+      "watchDates": [
+        "2026-11-20"
+      ]
+    },
+    {
+      "id": "the-wire",
+      "title": "The Wire",
+      "watchDates": [
+        "2026-08-14"
+      ]
+    },
+    {
+      "id": "shogun",
+      "title": "Shōgun",
+      "watchDates": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book.schema.json",
+  "title": "Book",
+  "description": "A single book the site owner is reading or has read. Phase 1: a title plus the dates it was read.",
+  "type": "object",
+  "required": ["id", "title", "readDates"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable, URL-safe identifier. Used as the detail-page route: #book-<id>. Never reuse or recycle an id; renaming a book must not change it.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "description": "The book's title, as it should be displayed.",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "readDates": {
+      "type": "array",
+      "description": "Calendar dates on which a read of this book was completed, as ISO 8601 full dates (YYYY-MM-DD). One entry per read, so a re-read adds an entry. An empty array means the book is being read now with no completed read logged.",
+      "items": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "uniqueItems": true,
+      "default": []
+    }
+  },
+  "examples": [
+    { "id": "piranesi", "title": "Piranesi", "readDates": ["2026-03-30"] },
+    { "id": "crime-and-punishment", "title": "Crime and Punishment", "readDates": [] }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "burpee-session.schema.json",
+  "title": "Burpee session",
+  "description": "One burpee workout: the day it happened and the reps performed in each set.",
+  "type": "object",
+  "required": ["id", "date", "repsPerSet"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable, URL-safe identifier, used as the detail-page route. Normally the date, with a suffix when there is more than one session in a day (2026-12-14, 2026-12-14-2).",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "date": {
+      "type": "string",
+      "description": "The day of the session, ISO 8601 full date.",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "repsPerSet": {
+      "type": "array",
+      "description": "One entry per set, in the order performed: the number of reps in that set. Total reps and set count are derived, never stored.",
+      "items": { "type": "integer", "minimum": 1, "maximum": 1000 },
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "examples": [{ "id": "2026-12-14", "date": "2026-12-14", "repsPerSet": [20, 20, 15, 15, 10, 10] }]
+}
