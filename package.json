@@ -4,6 +4,7 @@
   "type": "module",
   "description": "A static, build-free personal activity site. Content lives in data/, described by JSON Schema in schemas/.",
   "scripts": {
-    "test": "node test/check.js && node test/sort-check.js"
+    "test": "node test/check.js && node test/sort-check.js",
+    "admin": "node admin/server.js"
   }
 }

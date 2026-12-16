@@ -6,6 +6,10 @@ A static, build-free site that renders personal activity from JSON data.
 
 ```
 index.html          app shell + every <template> the components render from
+admin/              the local admin console (npm run admin)
+  server.js         localhost server: reads the registry, writes data/*.json
+  public/           the console's UI; forms generated from the schemas
+test/               schema, route and sort checks (npm test)
 js/                 source (never contains content)
   app.js            boot, routes derived from the registry, render loop
   router.js         hash router
@@ -83,9 +87,38 @@ Exact routes are registered before prefix routes, so `#outputs-burpees`
 reaches the log rather than being read as an entry of `#outputs`. `<id>` is
 the record's `id`, so ids must stay stable: they are the permalinks.
 
-## The data contract (for the administration application)
+## The admin console
 
-The admin application's only job is to write files in `data/` that validate
+```
+npm run admin     # http://localhost:4000
+npm test          # schema, route and sort checks
+```
+
+A local server in `admin/` with a browser UI. It writes `data/*.json` and
+nothing else; the site's source is never touched. Two things keep it honest:
+
+- It **imports the site's own section registry**, so the list of logs, their
+  data files and their schemas have exactly one definition. Add a log to
+  `js/sections/` and it appears in the console with no admin code to write.
+- It **validates with the site's own validator**, so the console cannot
+  accept a record the site would reject — and it validates twice, in the
+  browser before sending and on the server before writing. If the schemas
+  outgrow that validator's subset (`allOf`, `oneOf`, `if`/`then`), swap Ajv
+  in at `admin/server.js` and the site keeps its own.
+
+Entry forms are generated from the JSON Schemas, so a new field is a schema
+edit: a `format: "date"` string becomes a date picker, an integer with
+`minimum`/`maximum` becomes a bounded number input, and an array becomes a
+repeatable control that preserves order. Leaving the id blank derives one
+from the title or the date. Writes go through a temporary file and a rename,
+so a failure cannot leave half a file, and the id-uniqueness rule that no
+schema can express is enforced on the server.
+
+The console has no undo, by design: every file it writes is in git.
+
+## The data contract
+
+The admin console's only job is to write files in `data/` that validate
 against the matching schema in `schemas/`. It never touches `js/`.
 
 | Data file           | Schema                      |

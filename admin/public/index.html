@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diet &amp; Exercise — admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simpledotcss@2.3.7/simple.min.css">
+</head>
+<body>
+
+<header>
+  <h1>Admin console</h1>
+  <p>Writes <code>data/*.json</code> in the repository. Nothing else is touched.</p>
+  <nav data-nav></nav>
+</header>
+
+<main>
+  <p>Loading&#8230;</p>
+</main>
+
+<footer>
+  <p>Forms are generated from the JSON Schemas in <code>schemas/</code>, and every save is
+     validated against them twice — here, and again by the server before it writes.</p>
+</footer>
+
+<template id="tpl-log">
+  <h2 data-slot="title"></h2>
+  <p data-slot="meta"></p>
+
+  <h3 data-slot="formHeading">New entry</h3>
+  <form data-slot="form" novalidate></form>
+  <p>
+    <button type="button" data-slot="save">Save entry</button>
+    <button type="button" data-slot="cancel" hidden>Cancel edit</button>
+  </p>
+  <p role="status" aria-live="polite" data-slot="status"></p>
+  <ul data-slot="errors" hidden></ul>
+
+  <h3>Entries</h3>
+  <table>
+    <thead><tr data-slot="tableHead"></tr></thead>
+    <tbody data-slot="tableRows"></tbody>
+  </table>
+</template>
+
+<template id="tpl-field">
+  <p>
+    <label data-slot="label"></label>
+    <span data-slot="control"></span>
+    <small data-slot="help"></small>
+  </p>
+</template>
+
+<template id="tpl-array-field">
+  <fieldset>
+    <legend data-slot="legend"></legend>
+    <small data-slot="help"></small>
+    <div data-slot="rows"></div>
+    <button type="button" data-slot="add">Add</button>
+  </fieldset>
+</template>
+
+<template id="tpl-array-row">
+  <p>
+    <span data-slot="control"></span>
+    <button type="button" data-slot="remove">Remove</button>
+  </p>
+</template>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

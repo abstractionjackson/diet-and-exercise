@@ -4,12 +4,16 @@
   "title": "Book",
   "description": "A single book the site owner is reading or has read. Phase 1: a title plus the dates it was read.",
   "type": "object",
-  "required": ["id", "title", "readDates"],
+  "required": [
+    "id",
+    "title",
+    "readDates"
+  ],
   "additionalProperties": false,
   "properties": {
     "id": {
       "type": "string",
-      "description": "Stable, URL-safe identifier. Used as the detail-page route: #book-<id>. Never reuse or recycle an id; renaming a book must not change it.",
+      "description": "Stable, URL-safe identifier. Used as the detail-page route (#inputs-books-<id>). Never reuse or recycle an id; renaming a book must not change it.",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "minLength": 1,
       "maxLength": 80
@@ -33,7 +37,17 @@
     }
   },
   "examples": [
-    { "id": "piranesi", "title": "Piranesi", "readDates": ["2026-03-30"] },
-    { "id": "crime-and-punishment", "title": "Crime and Punishment", "readDates": [] }
+    {
+      "id": "piranesi",
+      "title": "Piranesi",
+      "readDates": [
+        "2026-03-30"
+      ]
+    },
+    {
+      "id": "crime-and-punishment",
+      "title": "Crime and Punishment",
+      "readDates": []
+    }
   ]
 }
