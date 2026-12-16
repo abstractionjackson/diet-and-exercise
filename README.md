@@ -90,9 +90,20 @@ the record's `id`, so ids must stay stable: they are the permalinks.
 ## The admin console
 
 ```
-npm run admin     # http://localhost:4000
+npm run admin     # console at localhost:4000, site preview at /site/
+npm run dev       # the same, restarting when admin/server.js changes
 npm test          # schema, route and sort checks
 ```
+
+Everything runs from the working copy, so this is the development loop:
+edit, refresh. Front-end changes to `admin/public/` or `js/` need only a
+browser reload — responses are sent `no-store`. Changes to
+`admin/server.js` need the process restarting, which `npm run dev` does for
+you. Nothing has to be committed or pushed to be run.
+
+The same server also serves the site itself at
+`http://localhost:4000/site/`, so an entry saved in the console shows up in
+the local site on reload, before anything is committed or republished.
 
 A local server in `admin/` with a browser UI. It writes `data/*.json` and
 nothing else; the site's source is never touched. Two things keep it honest:

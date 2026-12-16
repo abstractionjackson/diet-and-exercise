@@ -130,6 +130,19 @@ const server = createServer(async (req, res) => {
 
     if (req.method !== 'GET') return sendJSON(res, 405, { error: 'method not allowed' });
 
+    // The site itself, so the whole project can be previewed locally and not
+    // just the console. The page's own relative URLs — js/app.js,
+    // data/books.json — resolve under /site/, so the prefix is stripped and
+    // the repo file served as-is.
+    if (path === '/site') {
+      res.writeHead(302, { location: '/site/' });
+      return res.end();
+    }
+    if (path.startsWith('/site/')) {
+      const relative = path.slice('/site'.length);
+      return sendFile(res, ROOT, relative === '/' ? '/index.html' : relative);
+    }
+
     // Everything the console itself needs, then the repo files it reads.
     if (path === '/' || path === '/index.html') return sendFile(res, PUBLIC, '/index.html');
     if (/^\/(app|form|dom)\.js$/.test(path)) return sendFile(res, PUBLIC, path);
@@ -144,6 +157,7 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`admin console  →  http://localhost:${PORT}`);
+  console.log(`site preview   →  http://localhost:${PORT}/site/`);
   console.log(`writing into   →  ${join(ROOT, 'data')}`);
   console.log(`logs           →  ${logs.map((log) => log.id).join(', ')}\n`);
 });
